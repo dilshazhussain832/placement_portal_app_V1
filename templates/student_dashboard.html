@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+    
+    <nav class="navbar navbar-dark bg-dark px-4 shadow-sm">
+        <span class="navbar-brand fw-semibold">Placement Portal</span>
+        <div>
+            <a href="/edit_profile" class="btn btn-light btn-sm me-2">Profile</a>
+            <a href="/logout" class="btn btn-danger btn-sm">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container mt-4" style="max-width: 1100px;">
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h4 class="mb-0">Welcome Student</h4>
+            <a href="/static/resumes/{{s.resume}}" class="btn btn-outline-primary btn-sm">
+                View Resume
+            </a>
+        </div>
+
+        <div class="dashboard-card mb-4">
+
+            <h5 class="mb-3">Available Drives</h5>
+        
+            <div class="row">
+
+                {% for d in drives %}
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="card border-0 shadow-sm mb-3 h-100 job-card">
+                        <div class="card-body">
+                            <h5 class="fw-semibold mb-2">{{d.job_title}}</h5>
+                            <p class="mb-1 text-muted small">Company:
+                            {% for c in companies %}
+                                {% if c.id == d.company_id %}
+                                    {{c.name}}
+                                {% endif %}  
+                            {% endfor %} 
+                            </p>
+                            <p class="mb-1 small">Location: {{d.location}}</p>
+                            <p class="mb-3 fw-semibold">Salary: {{d.salary}}</p>
+
+                            {% if d.id in applied_ids %}
+                                <button class="btn btn-secondary w-100" disabled>
+                                    Applied
+                                </button>
+                            {% else %}
+                                <a href="/apply/{{d.id}}" class="btn btn-primary w-100">
+                                    Apply
+                                </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+        </div>
+
+        <div class="app-card p-3">
+
+            <h5 class="mb-3">Applied Drives</h5>
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Drive</th>
+                            <th>Company</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for a in applications_data %}
+                        <tr>
+                            <td>{{a.job}}</td>
+                            <td>{{a.company}}</td>
+                            <td>{% if a.status == "Selected" %}
+                                <span class="badge bg-success">Selected</span>
+                                {% elif a.status == "Rejected" %}
+                                <span class="badge bg-danger">Rejected</span>
+                                {% elif a.status == "Shortlisted" %}
+                                <span class="badge bg-primary">Shortlisted</span>
+                                {% else %}
+                                <span class="badge bg-secondary">Applied</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>            
+                    
+                </table>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

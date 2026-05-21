@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Applications</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <nav class="navbar navbar-dark bg-dark px-4 shadow-sm">
+        <span class="navbar-brand fw-semibold">Company Panel</span>
+        <a href="/company" class="btn btn-light btn-sm">← Back</a>
+    </nav>
+
+    <div class="container mt-4" style="max-width: 1000px;">
+
+        <div class="dashboard-card">
+
+            <h4 class="mb-3">Applications</h4>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>Student</th>
+                            <th>Resume</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for a in applications %}
+                        <tr>
+
+                            <td>
+                                {% for s in students %}
+                                    {% if s.id == a.student_id %}
+                                        <strong>{{s.name}}</strong>
+                                    {% endif %}
+                                {% endfor %}
+                            </td>
+
+                            <td>
+                                {% for s in students %}
+                                    {% if s.id == a.student_id %}
+                                        {% if s.resume %}
+                                            <a href="/static/resumes/{{s.resume}}" target="_blank" class="btn btn-outline-primary btn-sm">
+                                                View
+                                            </a>
+                                        {% else %}
+                                            <span class="text-muted small">Not uploaded</span>
+                                        {% endif %}
+                                    {% endif %}
+                                {% endfor %}
+                            </td>
+
+                            <td>
+                                {% if a.status == "Selected" %}
+                                    <span class="badge bg-success">Selected</span>
+                                {% elif a.status == "Rejected" %}
+                                    <span class="badge bg-danger">Rejected</span>
+                                {% elif a.status == "Shortlisted" %}
+                                    <span class="badge bg-primary">Shortlisted</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">Applied</span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                <div class="d-flex gap-2 flex-wrap">
+
+                                    <a href="/update_status/{{a.id}}/Shortlisted" class="btn btn-outline-primary btn-sm">
+                                        Shortlist
+                                    </a>
+
+                                    <a href="/update_status/{{a.id}}/Selected" class="btn btn-outline-success btn-sm">
+                                        Select
+                                    </a>
+
+                                    <a href="/update_status/{{a.id}}/Rejected" class="btn btn-outline-danger btn-sm">
+                                        Reject
+                                    </a>
+
+                                </div>
+                            </td>
+
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
